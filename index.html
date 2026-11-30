@@ -2861,9 +2861,6 @@ body.pside .wrap{margin-left:236px!important;max-width:none!important}
 #pside #tabs .tg{padding:12px 12px 4px!important;font-size:10.5px!important;letter-spacing:.07em;margin:0!important}
 body.pside header{padding-left:28px!important}
 }
-#pview{display:inline-flex;border:1px solid var(--gxb,#2b3a6e);border-radius:6px;overflow:hidden;margin-left:8px;vertical-align:middle}
-#pview button{border:0!important;border-radius:0!important;padding:5px 12px!important;font-size:12.5px!important;background:transparent!important;color:var(--mute,#8d99bc)!important;cursor:pointer;box-shadow:none!important}
-#pview button.on{background:var(--gold,#e0b44c)!important;color:#0c1330!important;font-weight:600}
 body.simple .card section>.lead,body.simple .card section>.lmore,body.simple .card section .ilqn,body.simple .card section .ows,body.simple .card section>.hwd,body.simple .card section>.explain,body.simple #t-fv .controls label,body.simple #fvcc,body.simple #t-fv .controls .lg{display:none!important}
 body.simple #fvt th:nth-child(n+6):nth-child(-n+9),body.simple #fvt td:nth-child(n+6):nth-child(-n+9){display:none!important}
 body.simple #rt th:nth-child(n+5):nth-child(-n+6),body.simple #rt td:nth-child(n+5):nth-child(-n+6),body.simple #rt th:nth-child(n+12),body.simple #rt td:nth-child(n+12){display:none!important}
@@ -2873,6 +2870,12 @@ body.simple .fx-p:has(>.fx-g2)>:not(.fx-g2){display:none!important}
 body.simple .fx-p:has(>.fx-g2) .fx-g2{margin-top:4px!important}
 body.simple #fxd .fx-src{display:none!important}
 body.simple #fxd .fx-ks>div>*:nth-child(n+3){display:none!important}
+#pview{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:4px;padding:5px;background:var(--gx2,#111a3c);border:1px solid var(--gold,#e0b44c);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.55)}
+body.pside #pview{left:calc(50% + 118px)}
+#pview span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute,#8d99bc);padding:0 8px 0 12px}
+#pview button{border:0!important;border-radius:999px!important;padding:9px 22px!important;font-size:15px!important;font-weight:600!important;background:transparent!important;color:var(--ink,#e9edf7)!important;cursor:pointer;box-shadow:none!important}
+#pview button.on{background:var(--gold,#e0b44c)!important;color:#0c1330!important}
+body{padding-bottom:80px!important}
 /*PPICSSEND*/</style><script>/*PPIJS*/(function(){
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function side(){
@@ -2893,8 +2896,8 @@ const seq=[tg[0],b('nota'),b('nov'),b('ag'),tg[1],b('fv'),b('scr'),b('sob'),b('s
 const anchor=T.querySelector('button[data-a="sov"]');seq.forEach(x=>T.insertBefore(x,anchor));
 const fx=()=>{t3.style.display=tg[0].style.display};new MutationObserver(fx).observe(tg[0],{attributes:true,attributeFilter:['style']});fx()}
 function view(){
-const st=document.querySelector('header .status');if(!st||document.getElementById('pview'))return;
-const w=document.createElement('span');w.id='pview';w.innerHTML='<button data-v="simple">Simple</button><button data-v="full">Completa</button>';st.appendChild(w);
+if(document.getElementById('pview'))return;
+const w=document.createElement('div');w.id='pview';w.innerHTML='<span>Vista</span><button data-v="simple">Simple</button><button data-v="full">Completa</button>';document.body.appendChild(w);
 const set=v=>{document.body.classList.toggle('simple',v==='simple');w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));LS.set('mrview',v)};
 w.querySelectorAll('button').forEach(b=>b.onclick=()=>set(b.dataset.v));set(LS.get('mrview')||'simple')}
 const go=()=>{grp();side();view()};
