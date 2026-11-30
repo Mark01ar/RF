@@ -2937,14 +2937,14 @@ new MutationObserver(()=>{if(mq.matches)place()}).observe(A,{attributes:true,sub
 mq.addEventListener('change',mode);mode()}
 function grp(){const T=document.getElementById('tabs');if(!T||T.dataset.grp)return;T.dataset.grp=1;
 const tg=[...T.querySelectorAll('.tg[data-a="corp"]')];if(tg.length<2)return;const t3=tg[1].cloneNode(true);
-tg[0].textContent='Emisores';tg[1].textContent='Precios';t3.textContent='Mercado';
+tg[0].textContent='Empresas';tg[1].textContent='Qué comprar';t3.textContent='Mercado';
 const b=k=>T.querySelector('button[data-t="'+k+'"]'),M=document.getElementById('tabmore');
 const seq=[tg[0],b('nota'),b('nov'),b('ag'),tg[1],b('fv'),b('scr'),b('sob'),b('sens'),t3,b('comp'),b('rend'),b('pt'),b('vx'),M,b('ciclo'),b('bz')].filter(Boolean);
 const anchor=T.querySelector('button[data-a="sov"]');seq.forEach(x=>T.insertBefore(x,anchor));
 const fx=()=>{t3.style.display=tg[0].style.display};new MutationObserver(fx).observe(tg[0],{attributes:true,attributeFilter:['style']});fx()}
 function hsub(){const T=document.getElementById('tabs'),H=document.getElementById('t-hoy');if(!T||!H||T.dataset.hs)return;T.dataset.hs=1;
 const b0=T.querySelector('button[data-a="hoy"][data-t="hoy"]');if(!b0)return;
-const L=[['r','Resumen'],['b','Balances'],['a','Agenda']];b0.textContent=L[0][1];b0.dataset.hs='r';let last=b0;
+const L=[['r','El día'],['b','Balances'],['a','Esta semana']];b0.textContent=L[0][1];b0.dataset.hs='r';let last=b0;
 L.slice(1).forEach(([k,n])=>{const x=b0.cloneNode(true);x.textContent=n;x.dataset.hs=k;x.classList.remove('on');last.after(x);last=x});
 let cur=LS.get('mrhs')||'r';
 const fix=()=>{const on=typeof TAB!=='undefined'&&TAB==='hoy';document.body.dataset.hs=cur;T.querySelectorAll('button[data-a="hoy"]').forEach(x=>x.classList.toggle('on',on&&x.dataset.hs===cur))};
@@ -2980,12 +2980,18 @@ T.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setTimeou
 const on=T.querySelector('button.on');if(on&&on.style.display==='none'){const k=on.dataset.k;const par=pr.find(x=>x[1]===k);if(par&&B(par[0]))B(par[0]).click()}else sync()}}
 fxpol()}
 function fxwatch(){const N=document.getElementById('t-nota');if(!N)return;let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;furg()})}).observe(N,{childList:true,subtree:true});furg()}
+const NM={nota:'Fichas de empresas',nov:'Novedades CNV',ag:'Calendario',fv:'Baratas y caras',scr:'Buscador de ONs',sob:'ONs vs. soberanos',sens:'Si se mueven las tasas',comp:'Spreads vs. el mundo',rend:'Cuánto rindieron',pt:'Puntas en vivo',sv0:'Curva de bonos',sv1:'Globales vs. Bonares',sv2:'Si baja el riesgo país',sv3:'Riesgo de default',sv4:'Tasa post-elecciones',sv6:'Vencimientos y reservas',sv7:'Cuánto rindieron',pv0:'Fichas de provincias',pf:'Armar una cartera',cli:'Revisar una cartera',rot:'Qué rotar',bt:'Cómo le fue a la señal'};
+const LNK={'Valor relativo →':'Baratas y caras →','Agenda →':'Calendario →'};
+function ren(){const T=document.getElementById('tabs');if(T)T.querySelectorAll('button[data-t]').forEach(b=>{const n=NM[b.dataset.t];if(n&&b.textContent!==n)b.textContent=n});
+Object.keys(NM).forEach(k=>{const h=document.querySelector('#t-'+k+' .tdesc b');if(h&&h.textContent!==NM[k])h.textContent=NM[k]});
+document.querySelectorAll('#t-hoy a,#t-hoy button,#t-hoy span').forEach(x=>{if(x.children.length)return;const t=x.textContent.trim();if(LNK[t])x.textContent=LNK[t]})}
+function renw(){ren();let q=0;new MutationObserver(()=>{if(q)return;q=1;setTimeout(()=>{q=0;ren()},60)}).observe(document.body,{childList:true,subtree:true})}
 function view(){
 if(document.getElementById('pview'))return;
 const w=document.createElement('div');w.id='pview';w.innerHTML='<span>Vista</span><button data-v="simple">Simple</button><button data-v="full">Completa</button>';document.body.appendChild(w);
 const set=v=>{document.body.classList.toggle('simple',v==='simple');w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));LS.set('mrview',v)};
 w.querySelectorAll('button').forEach(b=>b.onclick=()=>set(b.dataset.v));set(LS.get('mrview')||'simple')}
-const ini=()=>{grp();hsub();side();view();fxwatch()};
+const ini=()=>{grp();hsub();side();view();fxwatch();renw()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
 /*PPIJSEND*/</script></body>
