@@ -2876,6 +2876,11 @@ body.pside #pview{left:calc(50% + 118px)}
 #pview button{border:0!important;border-radius:999px!important;padding:9px 22px!important;font-size:15px!important;font-weight:600!important;background:transparent!important;color:var(--ink,#e9edf7)!important;cursor:pointer;box-shadow:none!important}
 #pview button.on{background:var(--gold,#e0b44c)!important;color:#0c1330!important}
 body{padding-bottom:80px!important}
+body[data-hs="r"] #t-hoy .hy-nx,body[data-hs="r"] #t-hoy .hy-main{display:none!important}
+body[data-hs="b"] #t-hoy .hy-top,body[data-hs="b"] #t-hoy .hy-mainw>:not(.hy-main),body[data-hs="b"] #t-hoy .hy-side,body[data-hs="b"] #hyold,body[data-hs="b"] #vxhoy{display:none!important}
+body[data-hs="a"] #t-hoy .hy-top,body[data-hs="a"] #t-hoy .hy-mainw,body[data-hs="a"] #t-hoy .hy-side>:not(.hy-nx),body[data-hs="a"] #hyold,body[data-hs="a"] #vxhoy{display:none!important}
+body[data-hs="b"] #t-hoy .hy-g,body[data-hs="a"] #t-hoy .hy-g{display:block!important}
+body[data-hs="a"] #t-hoy .hy-side{max-width:none!important;width:auto!important}
 /*PPICSSEND*/</style><script>/*PPIJS*/(function(){
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function side(){
@@ -2895,13 +2900,21 @@ const b=k=>T.querySelector('button[data-t="'+k+'"]'),M=document.getElementById('
 const seq=[tg[0],b('nota'),b('nov'),b('ag'),tg[1],b('fv'),b('scr'),b('sob'),b('sens'),t3,b('comp'),b('rend'),b('pt'),b('vx'),M,b('ciclo'),b('bz')].filter(Boolean);
 const anchor=T.querySelector('button[data-a="sov"]');seq.forEach(x=>T.insertBefore(x,anchor));
 const fx=()=>{t3.style.display=tg[0].style.display};new MutationObserver(fx).observe(tg[0],{attributes:true,attributeFilter:['style']});fx()}
+function hsub(){const T=document.getElementById('tabs'),H=document.getElementById('t-hoy');if(!T||!H||T.dataset.hs)return;T.dataset.hs=1;
+const b0=T.querySelector('button[data-a="hoy"][data-t="hoy"]');if(!b0)return;
+const L=[['r','Resumen'],['b','Balances'],['a','Agenda']];b0.textContent=L[0][1];b0.dataset.hs='r';let last=b0;
+L.slice(1).forEach(([k,n])=>{const x=b0.cloneNode(true);x.textContent=n;x.dataset.hs=k;x.classList.remove('on');last.after(x);last=x});
+let cur=LS.get('mrhs')||'r';
+const fix=()=>{const on=typeof TAB!=='undefined'&&TAB==='hoy';document.body.dataset.hs=cur;T.querySelectorAll('button[data-a="hoy"]').forEach(x=>x.classList.toggle('on',on&&x.dataset.hs===cur))};
+T.querySelectorAll('button[data-a="hoy"]').forEach(x=>{if(x!==b0)x.addEventListener('click',()=>{if(typeof window.go==='function')window.go('hoy')});x.addEventListener('click',()=>{cur=x.dataset.hs;LS.set('mrhs',cur);setTimeout(fix,0);window.scrollTo(0,0)})});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tabs,#areas'))setTimeout(fix,0)});fix();setTimeout(fix,300)}
 function view(){
 if(document.getElementById('pview'))return;
 const w=document.createElement('div');w.id='pview';w.innerHTML='<span>Vista</span><button data-v="simple">Simple</button><button data-v="full">Completa</button>';document.body.appendChild(w);
 const set=v=>{document.body.classList.toggle('simple',v==='simple');w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));LS.set('mrview',v)};
 w.querySelectorAll('button').forEach(b=>b.onclick=()=>set(b.dataset.v));set(LS.get('mrview')||'simple')}
-const go=()=>{grp();side();view()};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+const ini=()=>{grp();hsub();side();view()};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
 /*PPIJSEND*/</script></body>
 </html>
