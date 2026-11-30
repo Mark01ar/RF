@@ -2866,7 +2866,7 @@ body.simple #fvt th:nth-child(n+6):nth-child(-n+9),body.simple #fvt td:nth-child
 body.simple #rt th:nth-child(n+5):nth-child(-n+6),body.simple #rt td:nth-child(n+5):nth-child(-n+6),body.simple #rt th:nth-child(n+12),body.simple #rt td:nth-child(n+12){display:none!important}
 body.simple .card table.st td,body.simple .card table.st th{padding-top:9px!important;padding-bottom:9px!important}
 @media(max-width:1650px){body.pside .svgr2{grid-template-columns:minmax(0,1fr)!important}}
-body.simple .fx-p:has(>.fx-g2)>:not(.fx-g2){display:none!important}
+body.simple .fx-p:has(>.fx-g2)>:not(.fx-g2):not(.fxbars):not(.fxbh){display:none!important}
 body.simple .fx-p:has(>.fx-g2) .fx-g2{margin-top:4px!important}
 body.simple #fxd .fx-src{display:none!important}
 body.simple #fxd .fx-ks>div>*:nth-child(n+3){display:none!important}
@@ -2881,6 +2881,48 @@ body[data-hs="b"] #t-hoy .hy-top,body[data-hs="b"] #t-hoy .hy-mainw>:not(.hy-mai
 body[data-hs="a"] #t-hoy .hy-top,body[data-hs="a"] #t-hoy .hy-mainw,body[data-hs="a"] #t-hoy .hy-side>:not(.hy-nx),body[data-hs="a"] #hyold,body[data-hs="a"] #vxhoy{display:none!important}
 body[data-hs="b"] #t-hoy .hy-g,body[data-hs="a"] #t-hoy .hy-g{display:block!important}
 body[data-hs="a"] #t-hoy .hy-side{max-width:none!important;width:auto!important}
+.fx-sb{display:flex!important;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.fxring svg{display:block}
+.fxsbr{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fx-k .fxsp{margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.fx-k .fxsp small{font-size:10.5px;color:var(--mute,#8d99bc);white-space:nowrap}
+body.simple #fxd .fx-ks>div>.fxsp{display:flex!important}
+.fxbars{display:flex;flex-direction:column;gap:2px;margin:6px 0 18px}
+.fxbr{display:grid;grid-template-columns:minmax(180px,260px) 1fr 44px;align-items:center;gap:14px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.fxbr:hover{background:rgba(255,255,255,.03)}
+.fxbl{font-size:14px}
+.fxbl small{color:var(--mute,#8d99bc);font-size:11.5px;margin-left:4px}
+.fxbt{height:10px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden;position:relative}
+.fxbt i{display:block;height:100%;border-radius:6px}
+.fxbr.adj .fxbt{background:none;height:auto;overflow:visible}
+.fxadj{display:inline-block;border:1px solid;border-radius:999px;padding:1px 10px;font-weight:600;font-size:13px}
+.fxbv{text-align:right;font-weight:700;font-size:15px}
+.fxbx{grid-column:1/-1;display:none;font-size:13px;line-height:1.5;color:var(--mute,#b2bcd8);padding:2px 0 4px}
+.fxbr.open .fxbx{display:block}
+.fxbhint{font-size:11.5px;color:var(--mute,#8d99bc);padding:4px 10px}
+html body #t-nota>.blk.fxb1>h2{display:none!important}
+#t-nota>.fxb2{display:none!important}
+body.fxsv #t-nota>.blk.fxb2{display:block!important}
+body.fxsv #t-nota #fxbody{display:none!important}
+.fx-chips{display:none!important}
+.fxsel{background:var(--gx2,#111a3c);color:var(--ink,#e9edf7);border:1px solid var(--gxb,#2b3a6e);border-radius:8px;padding:8px 12px;font-size:14px;min-width:220px}
+.fx-tb{display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap}
+.fx-tb .fx-vw{margin-left:auto}
+.fxmh{margin:26px 0 10px!important;padding-top:16px;border-top:1px solid var(--gxl,#1e2a56);font-size:15px}
+body.simple .fx-r .fx-n span{display:none!important}
+body.simple .fx-r{padding-top:9px!important;padding-bottom:9px!important}
+.fx-ls{max-height:calc(100vh - 150px)!important}
+body.simple .fx-p[data-k="fin"] .fnt,body.simple .fx-p[data-k="fin"] .fsrc{display:none!important}
+@media(max-width:1099px){
+#t-nota .fx-md{display:flex!important;flex-direction:column!important;gap:14px}
+#t-nota .fx-ls{position:static!important;max-height:300px!important;width:100%!important}
+#t-nota #fxd{width:100%!important;min-width:0}
+#t-nota .fx-h{flex-wrap:wrap!important}
+#t-nota .fx-h .fx-lgb{width:110px!important;height:68px!important}
+#t-nota .fx-ht{flex:1 1 260px!important;min-width:0}
+#t-nota .fx-ks{grid-template-columns:repeat(2,minmax(0,1fr))!important;display:grid!important}
+.fxbr{grid-template-columns:minmax(120px,170px) 1fr 40px}
+}
 /*PPICSSEND*/</style><script>/*PPIJS*/(function(){
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function side(){
@@ -2908,12 +2950,42 @@ let cur=LS.get('mrhs')||'r';
 const fix=()=>{const on=typeof TAB!=='undefined'&&TAB==='hoy';document.body.dataset.hs=cur;T.querySelectorAll('button[data-a="hoy"]').forEach(x=>x.classList.toggle('on',on&&x.dataset.hs===cur))};
 T.querySelectorAll('button[data-a="hoy"]').forEach(x=>{if(x!==b0)x.addEventListener('click',()=>{if(typeof window.go==='function')window.go('hoy')});x.addEventListener('click',()=>{cur=x.dataset.hs;LS.set('mrhs',cur);setTimeout(fix,0);window.scrollTo(0,0)})});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tabs,#areas'))setTimeout(fix,0)});fix();setTimeout(fix,300)}
+function fxpol(){const D=document.getElementById('fxd');if(!D)return;
+const n2=v=>v==null||!isFinite(v)?null:v,fmt=v=>v.toFixed(1).replace('.',',');
+const sb=D.querySelector('.fx-sb');if(sb&&!sb.dataset.mr){sb.dataset.mr=1;const b=sb.querySelector('b');if(b){const v=parseFloat(b.textContent.replace(',','.')),c=b.style.color||'#e0b44c',r=30,L=2*Math.PI*r,f=Math.max(0,Math.min(1,v/10));const w=document.createElement('div');w.className='fxring';w.innerHTML=`<svg viewBox="0 0 72 72" width="84" height="84"><circle cx="36" cy="36" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/><circle cx="36" cy="36" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${L*f} ${L}" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle" font-size="19" font-weight="700" fill="${c}">${b.textContent}</text></svg>`;b.replaceWith(w);const em=sb.querySelector('em'),sp=sb.querySelector('span');if(em||sp){const row=document.createElement('div');row.className='fxsbr';if(em)row.appendChild(em);if(sp)row.appendChild(sp);sb.appendChild(row)}}}
+const ks=D.querySelector('.fx-ks'),h3=D.querySelector('.fx-h h3');if(ks&&h3&&!ks.dataset.mr&&typeof FIN!=='undefined'){ks.dataset.mr=1;const F=FIN[h3.textContent.trim()];if(F&&F.v&&F.cols){const V=F.v,nc=F.cols.length,ix=[...Array(nc).keys()].reverse(),g=(k,i)=>V[k]&&V[k][i]!=null?V[k][i]:null;
+const S={eb:i=>F.cur==='USD'?g('ebitda',i):null,dn:i=>{const e=g('ebitda',i),d=g('dt',i),c=g('caja',i);return e>0&&d!=null&&c!=null?(d-c)/e:null},ci:i=>{const e=g('ebitda',i),t=g('int',i);return e!=null&&t>0?e/t:null},cd:i=>{const c=g('caja',i),d=g('dcp',i);return c!=null&&d>0?c/d:null}};
+const lab=F.cols.slice().reverse().map(x=>x.replace('FY20','').replace('LTM ','').replace(/^(\d\d)$/,"'$1"));
+ks.querySelectorAll('.fx-k').forEach(k=>{const t=(k.querySelector('i')||{}).textContent||'';const key=/EBITDA últ/i.test(t)?'eb':/Deuda neta \/ EBITDA/i.test(t)?'dn':/EBITDA \/ intereses/i.test(t)?'ci':/Caja \/ deuda CP/i.test(t)?'cd':null;if(!key)return;const y=ix.map(i=>n2(S[key](i)));const ok=y.filter(v=>v!=null);if(ok.length<2)return;
+const lo=Math.min(...ok),hi=Math.max(...ok),W=120,H=30,xs=i=>4+i*(W-8)/(y.length-1),ys=v=>hi===lo?H/2:H-4-(v-lo)/(hi-lo)*(H-8);const pts=y.map((v,i)=>v==null?null:[xs(i),ys(v)]).filter(Boolean);
+const good=key==='dn'?ok[ok.length-1]<=ok[ok.length-2]:ok[ok.length-1]>=ok[ok.length-2],col=good?'#22c55e':'#ef4444';
+const d=document.createElement('div');d.className='fxsp';d.title=lab.map((l,i)=>l+': '+(y[i]==null?'—':key==='eb'?Math.round(y[i]).toLocaleString('es-AR'):fmt(y[i])+'x')).join(' · ');d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><polyline fill="none" stroke="${col}" stroke-width="2" points="${pts.map(p=>p.join(',')).join(' ')}"/>${pts.map((p,i)=>i===pts.length-1?`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${col}"/>`:'').join('')}</svg><small>${lab[0]} → ${lab[lab.length-1]}</small>`;k.appendChild(d)})}}
+const pane=[...D.querySelectorAll('.fx-p')].find(x=>x.querySelector(':scope>.fx-g2'));if(pane&&!pane.dataset.mr){pane.dataset.mr=1;
+const tb=pane.querySelector(':scope>table');if(tb){const h=tb.previousElementSibling;if(h&&h.tagName==='H4')h.classList.add('fxbh');const box=document.createElement('div');box.className='fxbars';
+[...tb.querySelectorAll('tr')].slice(1).forEach(tr=>{const c=[...tr.cells].map(x=>x.textContent.trim());if(c.length<4)return;const v=parseFloat(c[2].replace(',','.'));const adj=/±/.test(c[1]);const r=document.createElement('div');r.className='fxbr'+(adj?' adj':'');
+const col=adj?(v<0?'#ef4444':v>0?'#22c55e':'#8d99bc'):v>=7?'#22c55e':v>=5.5?'#e0b44c':'#ef4444';
+r.innerHTML=adj?`<div class="fxbl">${c[0]}</div><div class="fxbt"><span class="fxadj" style="color:${col};border-color:${col}">${v>0?'+':''}${c[2]}</span></div><div class="fxbv"></div><div class="fxbx">${c[3]}</div>`:`<div class="fxbl">${c[0]} <small>${c[1]}</small></div><div class="fxbt"><i style="width:${Math.max(0,Math.min(100,v*10))}%;background:${col}"></i></div><div class="fxbv" style="color:${col}">${c[2]}</div><div class="fxbx">${c[3]}</div>`;
+r.onclick=()=>r.classList.toggle('open');box.appendChild(r)});const hint=document.createElement('div');hint.className='fxbhint';hint.textContent='Tocá cada parte para ver qué la explica.';box.appendChild(hint);tb.replaceWith(box)}
+const ul=pane.querySelector(':scope>ul.nvl');if(ul){const L=[...ul.children],R=L.filter(li=>/Resultados/i.test((li.querySelector('.nvc')||{}).textContent||''));if(R.length>1){const fe=R[0].querySelector('.nvd').textContent,m=(R.map(li=>li.textContent).join(' ').match(/al (\d\d\/\d\d\/\d{4})/)||[])[1],a=(R.find(li=>/consolidado/i.test(li.textContent))||R[0]).querySelector('a');const li=document.createElement('li');li.innerHTML=`<span class="nvd">${fe}</span><span class="nvc" style="color:#22c55e;border-color:#22c55e">Resultados</span> Presentó sus estados contables${m?' al '+m:''} (${R.length} documentos) ${a?a.outerHTML:''}`;R[0].before(li);R.forEach(x=>x.remove())}}}}
+function furg(){const N=document.getElementById('t-nota');if(!N)return;
+{const bl=[...N.querySelectorAll(':scope>.blk')];bl.forEach((b,i)=>{const c=i?'fxb2':'fxb1';if(!b.classList.contains(c))b.classList.add(c)});let k=bl[1];while(k){if(k.matches('p.lead,.lmore,.blk')&&!k.classList.contains('fxb2'))k.classList.add('fxb2');k=k.nextElementSibling}}
+if(!N.dataset.mrc){N.dataset.mrc=1;N.addEventListener('click',e=>{if(window.innerWidth<1100&&e.target.closest&&e.target.closest('.fx-r'))setTimeout(()=>{const d=document.getElementById('fxd');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})},120)})}
+const vw=N.querySelector('.fx-vw');if(vw&&!vw.querySelector('[data-v="sv"]')){const m={list:'Fichas',table:'Ranking',vto:'Vencimientos'};vw.querySelectorAll('button').forEach(b=>{if(m[b.dataset.v])b.textContent=m[b.dataset.v];b.addEventListener('click',()=>{document.body.classList.remove('fxsv');vw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})});const x=document.createElement('button');x.dataset.v='sv';x.textContent='Score vs. spread';x.onclick=()=>{document.body.classList.add('fxsv');vw.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));setTimeout(()=>window.dispatchEvent(new Event('resize')),30)};vw.appendChild(x);if(document.body.classList.contains('fxsv'))vw.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x))}
+const ch=N.querySelector('.fx-chips');if(ch&&!ch.dataset.mr){ch.dataset.mr=1;const sel=document.createElement('select');sel.className='fxsel';const bs=[...ch.querySelectorAll('button')];sel.innerHTML=bs.map(b=>`<option value="${b.dataset.s}">${b.dataset.s==='Todos'?'Todos los sectores':b.dataset.s}</option>`).join('');const cur=bs.find(b=>b.classList.contains('on'));if(cur)sel.value=cur.dataset.s;sel.onchange=()=>{const b=bs.find(x=>x.dataset.s===sel.value);if(b)b.click()};ch.after(sel)}
+const D=document.getElementById('fxd');if(D){const T=D.querySelector('.fx-tabs');if(T&&!T.dataset.mr){T.dataset.mr=1;const B=k=>T.querySelector(`button[data-k="${k}"]`),P=k=>D.querySelector(`.fx-p[data-k="${k}"]`);
+const pr=[['fin','ana','Balance','Análisis del balance'],[B('vto')?'vto':'ons',B('vto')?'ons':null,'Deuda','ONs del emisor']];
+pr.forEach(([a,b2,lab,hd])=>{const A=B(a);if(!A)return;A.textContent=lab;if(b2&&B(b2)){B(b2).style.display='none';const pb=P(b2);if(pb&&!pb.querySelector(':scope>.fxmh')){const h=document.createElement('h4');h.className='fxmh';h.textContent=hd;pb.prepend(h)}}});
+const sync=()=>{const on=T.querySelector('button.on');const k=on?on.dataset.k:'res';pr.forEach(([a,b2])=>{if(b2&&P(b2)&&B(b2)&&B(b2).style.display==='none')P(b2).hidden=k!==a})};
+T.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setTimeout(sync,0)));
+const on=T.querySelector('button.on');if(on&&on.style.display==='none'){const k=on.dataset.k;const par=pr.find(x=>x[1]===k);if(par&&B(par[0]))B(par[0]).click()}else sync()}}
+fxpol()}
+function fxwatch(){const N=document.getElementById('t-nota');if(!N)return;let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;furg()})}).observe(N,{childList:true,subtree:true});furg()}
 function view(){
 if(document.getElementById('pview'))return;
 const w=document.createElement('div');w.id='pview';w.innerHTML='<span>Vista</span><button data-v="simple">Simple</button><button data-v="full">Completa</button>';document.body.appendChild(w);
 const set=v=>{document.body.classList.toggle('simple',v==='simple');w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));LS.set('mrview',v)};
 w.querySelectorAll('button').forEach(b=>b.onclick=()=>set(b.dataset.v));set(LS.get('mrview')||'simple')}
-const ini=()=>{grp();hsub();side();view()};
+const ini=()=>{grp();hsub();side();view();fxwatch()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
 /*PPIJSEND*/</script></body>
