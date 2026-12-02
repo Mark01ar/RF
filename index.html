@@ -513,7 +513,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="status"><span id="stx">Cargando precios…</span><button id="upd">Actualizar precios</button><button id="hexp" title="Descarga el historial de cierres guardado en este navegador">Exportar historial</button><span id="hinf" style="font-size:12px;opacity:.8"></span></div>
 <div class="tape" id="tape"></div>
 <nav class="areas" id="areas"><button data-a="hoy" class="on">Hoy</button><button data-a="corp">Corporativos</button><button data-a="sov">Soberanos</button><button data-a="prov">Provinciales</button><button data-a="inv">Inversor</button></nav>
-<nav class="tabs" id="tabs"><button data-a="hoy" data-t="nws" class="on">Noticias e informes</button><button data-a="hoy" data-t="hoy">Resumen del día</button><span class="tg" data-a="corp">Crédito</span><button data-a="corp" data-t="nota">Fundamentals</button><button data-a="corp" data-t="fv">Valor relativo</button><button data-a="corp" data-t="nov">Novedades</button><button data-a="corp" data-t="comp">Corps vs. mercado</button><button data-a="corp" data-t="ag">Agenda</button><span class="tg" data-a="corp">Mercado</span><button data-a="corp" data-t="scr">Screener</button><button data-a="corp" data-t="rend">Retornos</button><button data-a="corp" data-t="ciclo" class="thid">Precio y paridad</button><button data-a="corp" data-t="sens">Sensibilidad</button><button data-a="corp" data-t="bz" class="thid">Betas y z-scores</button><button data-a="corp" data-t="sob">Spread vs. soberano</button><button data-a="corp" data-t="pt">Puntas</button><button data-a="corp" data-t="vx">Volumen inusual</button><button data-a="corp" id="tabmore" title="Mostrar u ocultar Precio y paridad y Betas y z-scores" style="opacity:.75">+ Más</button><button data-a="sov" data-t="sv0">Curvas</button><button data-a="sov" data-t="sv1">Ley NY vs. ley local</button><button data-a="sov" data-t="sv2">Escenario de riesgo país</button><button data-a="sov" data-t="sv3">Riesgo implícito</button><button data-a="sov" data-t="sv4">Forward electoral</button><button data-a="sov" data-t="sv6">Capacidad de pago</button><button data-a="sov" data-t="sv7">Retornos</button><button data-a="sov" data-t="sv5">Volumen inusual</button><button data-a="prov" data-t="pv0">Fichas</button><button data-a="inv" data-t="pf">Armador de cartera</button><button data-a="inv" data-t="cli">Cartera del cliente</button><button data-a="inv" data-t="rot">Rotaciones</button><button data-a="inv" data-t="lic">Licitaciones</button><button data-a="inv" data-t="bt">Backtest</button></nav>
+<nav class="tabs" id="tabs"><button data-a="hoy" data-t="nws" class="on">Noticias e informes</button><button data-a="hoy" data-t="hoy">Resumen del día</button><span class="tg" data-a="corp">Crédito</span><button data-a="corp" data-t="nota">Fundamentals</button><button data-a="corp" data-t="fv">Valor relativo</button><button data-a="corp" data-t="nov">Novedades</button><button data-a="corp" data-t="comp">Corps vs. mercado</button><button data-a="corp" data-t="ag">Agenda</button><span class="tg" data-a="corp">Mercado</span><button data-a="corp" data-t="scr">Screener</button><button data-a="corp" data-t="rend">Retornos</button><button data-a="corp" data-t="ciclo" class="thid">Precio y paridad</button><button data-a="corp" data-t="sens">Sensibilidad</button><button data-a="corp" data-t="bz" class="thid">Betas y z-scores</button><button data-a="corp" data-t="sob" class="thid">Spread vs. soberano</button><button data-a="corp" data-t="pt">Puntas</button><button data-a="corp" data-t="vx">Volumen inusual</button><button data-a="corp" id="tabmore" title="Mostrar u ocultar Precio y paridad y Betas y z-scores" style="opacity:.75">+ Más</button><button data-a="sov" data-t="sv0">Curvas</button><button data-a="sov" data-t="sv1">Ley NY vs. ley local</button><button data-a="sov" data-t="sv2">Escenario de riesgo país</button><button data-a="sov" data-t="sv3">Riesgo implícito</button><button data-a="sov" data-t="sv4">Forward electoral</button><button data-a="sov" data-t="sv6">Capacidad de pago</button><button data-a="sov" data-t="sv7">Retornos</button><button data-a="sov" data-t="sv5">Volumen inusual</button><button data-a="prov" data-t="pv0">Fichas</button><button data-a="inv" data-t="pf">Armador de cartera</button><button data-a="inv" data-t="cli">Cartera del cliente</button><button data-a="inv" data-t="rot">Rotaciones</button><button data-a="inv" data-t="lic">Licitaciones</button><button data-a="inv" data-t="bt">Backtest</button></nav>
 <div class="status corpf" id="corpf"><span>Calificación:</span><div class="mon" id="cal"><button data-r="all" class="on">Todas</button><button data-r="aaa">Solo AAA</button><button data-r="resto">AA o menor</button></div><span>Ley:</span><div class="mon" id="ley"><button data-l="ny" class="on">NY</button><button data-l="arg">Argentina</button><button data-l="all">Todas</button></div></div>
 </header>
 <div class="card">
@@ -617,16 +617,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <section id="t-comp" hidden>
 <p class="lead">Índice propio de ONs Ley NY contra el soberano y contra comparables internacionales. Spread = TIR en dólar cable − Treasury interpolado a la duration de cada ON (G-spread), ponderado por monto en circulación con tope de 20% por emisor; ONs con más de un año de vida. Spreads diarios resumidos por semana (mediana), desde junio de 2025 (antes no hay canje MEP/cable confiable ni suficientes ONs). Riesgo país y comparables internacionales también a 3 años, al final de la pestaña.</p>
 <div class="tw"><table class="ct"><thead><tr><th>Índice</th><th>Última semana</th><th>vs 3 meses</th><th>vs 12 meses</th><th>Índice ONs −</th></tr></thead><tbody id="ctb"></tbody></table></div>
-<h2>Corps vs soberano</h2>
+<h2>Spreads en pb</h2>
+<div class="cmtg" id="tgm"></div>
 <div class="chart"><svg id="cso"></svg></div>
-<div class="legend" id="lso"></div>
 <h3 class="sub3">Diferencial: índice ONs − riesgo país</h3>
 
 <div class="chart"><svg id="dso"></svg></div>
 <p class="lead" id="nso" style="margin:8px 2px 0;font-size:13px"></p>
-<h2>Corps vs comparables internacionales</h2>
-<div class="chart"><svg id="cin"></svg></div>
-<div class="legend" id="lin"></div>
 <h3 class="sub3">Diferencial: índice ONs − ICE BofA Latam Corporate</h3>
 
 <div class="chart"><svg id="din"></svg></div>
@@ -634,11 +631,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <h2>Riesgo país y comparables a 3 años</h2>
 <div class="tw"><table class="ct"><thead><tr><th>Índice</th><th>Actual</th><th>Promedio 3 años</th><th>Mínimo</th><th>Máximo</th><th>Percentil 3 años</th><th>Percentil 12 meses</th></tr></thead><tbody id="t3y"></tbody></table></div>
 <p class="lead" id="n3y" style="margin:8px 2px 0;font-size:13px"></p>
-<h3 class="sub3">Riesgo país (EMBI Argentina)</h3>
-<div class="chart"><svg id="r3y"></svg></div>
-<h3 class="sub3">Comparables internacionales</h3>
+<div class="cmtg" id="tg3"></div>
 <div class="chart"><svg id="c3y"></svg></div>
-<div class="legend" id="l3y"></div>
 <p class="lead" style="margin:8px 2px 0;font-size:13px">Percentil: porcentaje de las semanas de los últimos 3 años (o 12 meses) en que el índice estuvo igual o más bajo que hoy. Percentil alto = spread alto contra su propia historia. El índice de ONs arranca en junio de 2025: antes no hay canje MEP/cable confiable ni suficientes ONs en circulación.</p>
 </section>
 <section id="t-nota" hidden>
@@ -1190,20 +1184,21 @@ const cr=el('g',{opacity:0},s);const vl=el('line',{y1:mt,y2:mt+ph,stroke:'#6f7ba
 const mv=e=>{const r=s.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;const i=Math.max(0,Math.min(n-1,Math.round((x-ml)/pw*(n-1))));const px=X(i);cr.setAttribute('opacity',1);vl.setAttribute('x1',px);vl.setAttribute('x2',px);series.forEach((se,j)=>{dots[j].setAttribute('cx',px);dots[j].setAttribute('cy',Y(se.v[i]));tx[j].textContent=`${se.n}: ${opt.ft?opt.ft(se.v[i]):Math.round(se.v[i])+' pb'}`});t0.textContent=d2a(D[i]);
 const tw=Math.max(...tx.map(t=>t.getComputedTextLength()),t0.getComputedTextLength())+18,th=20+series.length*17;let bx=px+12;if(bx+tw>ml+pw)bx=px-12-tw;const by=mt+4;bg.setAttribute('x',bx);bg.setAttribute('y',by);bg.setAttribute('width',tw);bg.setAttribute('height',th);t0.setAttribute('x',bx+9);t0.setAttribute('y',by+15);tx.forEach((t,j)=>{t.setAttribute('x',bx+9);t.setAttribute('y',by+32+j*17)})};
 s.addEventListener('pointermove',mv);s.addEventListener('pointerdown',mv);s.addEventListener('pointerleave',()=>cr.setAttribute('opacity',0))}
+const CMA={all:1,rp:1,lat:1},CM3={rp:1,lat:1,hy:1};
+function cmtg(id,ks,st,draw){const el=document.getElementById(id);el.innerHTML=ks.map(k=>`<button data-k="${k}" class="${st[k]?'on':''}" style="--c:${SR[k].c}"><i></i>${SR[k].n}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(st[k]&&Object.values(st).filter(Boolean).length<2)return;st[k]=st[k]?0:1;b.classList.toggle('on',!!st[k]);draw()});draw()}
 function comp(){const N0=COMP.d.length,j0=Math.max(0,COMP.all.findIndex(v=>v!=null)),CC={};Object.keys(COMP).forEach(k=>CC[k]=COMP[k].slice(j0));const n=CC.d.length,i3=Math.max(0,n-14),a=CC.all,i12=Math.max(0,CC.d.findIndex(d=>d>=String(+CC.d[n-1].slice(0,4)-1)+CC.d[n-1].slice(4)));comp3();
 const sg=v=>(v>0?'+':'')+Math.round(v);const cl=v=>v>0?'dn':v<0?'up':'';
 document.getElementById('ctb').innerHTML=['all','rp','emhy','hy','bb','lat'].map(k=>{const v=CC[k];return`<tr><td><i style="background:${SR[k].c}"></i>${SR[k].n}</td><td class="n"><b>${v[n-1]} pb</b></td><td class="n ${cl(v[n-1]-v[i3])}">${sg(v[n-1]-v[i3])} pb</td><td class="n ${cl(v[n-1]-v[i12])}">${sg(v[n-1]-v[i12])} pb</td><td class="n">${k==='all'?'—':sg(a[n-1]-v[n-1])+' pb'}</td></tr>`}).join('');
 const mk=ks=>ks.map(k=>({...SR[k],v:CC[k]}));const lg=(id,ks)=>document.getElementById(id).innerHTML=ks.map(k=>`<span><i style="background:${SR[k].c}"></i>${SR[k].n}</span>`).join('');
-lchart('cso',mk(['all','rp']),{d:CC.d});lg('lso',['all','rp']);
+cmtg('tgm',['all','rp','emhy','hy','bb','lat'],CMA,()=>lchart('cso',mk(['all','rp','emhy','hy','bb','lat'].filter(k=>CMA[k])),{d:CC.d}));
 const gr=a.map((v,i)=>v-CC.rp[i]),gp=gr.filter((v,i)=>CC.d[i]>='2025-11-01').slice().sort((x,y)=>x-y),pLo=Math.round(gp[Math.floor(gp.length*.2)]);
 lchart('dso',[{n:'Índice ONs − riesgo país',c:'#a78bfa',v:gr}],{zero:true,area:false,h:240,lo:-400,hi:0,lines:[{y:pLo,c:'#a78bfa',t:`considerar sumar soberanos (< ${pLo} pb)`}],d:CC.d});
 document.getElementById('nso').textContent=`Por debajo de la línea (${pLo} pb, percentil 20 del diferencial desde noviembre), las ONs quedaron caras contra el soberano: considerar sumar bonos soberanos. Dentro del rango habitual, el soberano no se tiene en cuenta por este criterio. Escala recortada en −400 pb (el mínimo de la serie fue ${Math.round(Math.min(...gr))} pb, en ${(d=>MES[+d.slice(5,7)-1]+' '+d.slice(0,4))(CC.d[gr.indexOf(Math.min(...gr))])}).`;
-lchart('cin',mk(['all','emhy','hy','lat']),{d:CC.d});lg('lin',['all','emhy','hy','lat']);
+
 const dl=a.map((v,i)=>v-CC.lat[i]);
 lchart('din',[{n:'Índice ONs − Latam Corporate',c:'#2dd4bf',v:dl}],{zero:true,area:true,h:220,lines:[{y:100,c:'#ef4444',t:'no buscar ONs largas (< 100 pb)'}],d:CC.d});}
 function comp3(){const K=['rp','emhy','hy','bb','lat'],n=COMP.d.length,f=v=>Math.round(v),pc=(arr,v)=>Math.round(arr.filter(x=>x<=v).length/arr.length*100);
-lchart('c3y',K.filter(k=>k!=='rp').map(k=>({...SR[k],v:COMP[k]})),{});document.getElementById('l3y').innerHTML=K.filter(k=>k!=='rp').map(k=>`<span><i style="background:${SR[k].c}"></i>${SR[k].n}</span>`).join('');
-lchart('r3y',[{...SR.rp,v:COMP.rp}],{area:true});
+cmtg('tg3',K,CM3,()=>lchart('c3y',K.filter(k=>CM3[k]).map(k=>({...SR[k],v:COMP[k]})),{}));
 const yr=COMP.d.findIndex(d=>d>=String(+COMP.d[n-1].slice(0,4)-1)+COMP.d[n-1].slice(4));
 document.getElementById('t3y').innerHTML=K.map(k=>{const v=COMP[k],c=v[n-1],mn=Math.min(...v),mx=Math.max(...v),av=v.reduce((a,b)=>a+b)/v.length,p=pc(v,c),p1=pc(v.slice(yr),c);return`<tr><td><i style="background:${SR[k].c}"></i>${SR[k].n}</td><td class="n"><b>${c} pb</b></td><td class="n">${f(av)} pb</td><td class="n">${mn} pb</td><td class="n">${mx} pb</td><td class="n"><b>${p}</b></td><td class="n">${p1}</td></tr>`}).join('');
 const r=COMP.rp,c=r[n-1],p=pc(r,c),lat=COMP.lat,pl=pc(lat,lat[n-1]);
@@ -2013,8 +2008,8 @@ document.addEventListener('mouseover',e=>{const t=e.target;if(!t||t.title||!t.te
 </script>
 <style>#tabs button.thid{display:none!important}</style>
 <script>
-function tabsall(on){document.querySelectorAll('#tabs button[data-t="ciclo"],#tabs button[data-t="bz"]').forEach(b=>b.classList.toggle('thid',!on));const m=document.getElementById('tabmore');if(m)m.textContent=on?'− Menos':'+ Más'}
-(()=>{const m=document.getElementById('tabmore');if(!m)return;m.onclick=()=>{const on=document.querySelector('#tabs button[data-t="bz"]').classList.contains('thid');tabsall(on);if(!on&&(TAB==='ciclo'||TAB==='bz')){AREAT.corp='nota';go('nota')}}})();
+function tabsall(on){document.querySelectorAll('#tabs button[data-t="ciclo"],#tabs button[data-t="sob"]').forEach(b=>b.classList.toggle('thid',!on));const m=document.getElementById('tabmore');if(m)m.textContent=on?'− Menos':'+ Más'}
+(()=>{const m=document.getElementById('tabmore');if(!m)return;m.onclick=()=>{const on=document.querySelector('#tabs button[data-t="ciclo"]').classList.contains('thid');tabsall(on);if(!on&&(TAB==='ciclo'||TAB==='sob')){AREAT.corp='nota';go('nota')}}})();
 
 /*PVJS*/document.querySelectorAll('#t-pv0 .pvtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#t-pv0 .pvtabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#t-pv0 .pvp').forEach(p=>p.hidden=p.dataset.p!==b.dataset.p)});/*PVJSEND*/
 
@@ -3025,6 +3020,10 @@ body.pside #pview{left:calc(50% + 126px)}
 .fx-md.acc .fx-d table.fx-ct th{white-space:normal!important;line-height:1.3}
 .fx-md.acc .fx-d .fdb .fin table.ftb tr:first-child th,.fx-md.acc .fx-d .fdb .fin table.ftb th,.fx-md.acc .fx-d .fdb table.ftb thead th{background:color-mix(in srgb,var(--tc) 16%,#121f40)!important}
 @media(max-width:640px){.fx-md.acc .fx-d .fx-ks{gap:10px!important;padding:14px 12px 4px!important}.fx-md.acc .fx-d .fx-k b,.fx-md.acc .fx-d .fx-k strong{font-size:20px!important}.fx-md.acc .fx-d .fdb{padding:16px 12px 4px!important}}
+
+.trsw{display:inline-flex;gap:4px;padding:4px;margin:6px 0 16px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.03)}.trsw button{background:none;border:0;color:var(--mute,#8d99bc);font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:7px;cursor:pointer}.trsw button.on{background:#e0b44c;color:#0b1430}
+#tabs button.tgone{display:none!important}
+.cmtg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.cmtg button{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:var(--mute,#8d99bc);font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer}.cmtg button i{width:10px;height:3px;border-radius:2px;background:var(--c);opacity:.35}.cmtg button.on{color:var(--txt,#e6ebf5);border-color:var(--c)}.cmtg button.on i{opacity:1}
 /*PPICSSEND*/</style><script>/*PPIJS*/(function(){
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function side(){
@@ -3038,12 +3037,12 @@ const mode=()=>{if(mq.matches){S.appendChild(B);S.appendChild(A);S.appendChild(T
 new MutationObserver(()=>{if(mq.matches)place()}).observe(A,{attributes:true,subtree:true,attributeFilter:['class']});
 mq.addEventListener('change',mode);mode()}
 function grp(){const T=document.getElementById('tabs');if(!T||T.dataset.grp)return;T.dataset.grp=1;
-const tg=[...T.querySelectorAll('.tg[data-a="corp"]')];if(tg.length<2)return;const t3=tg[1].cloneNode(true);
-tg[0].textContent='Empresas';tg[1].textContent='Qué comprar';t3.textContent='Mercado';
+const tg=[...T.querySelectorAll('.tg[data-a="corp"]')];if(tg.length<2)return;const t3=tg[1].cloneNode(true),t4=tg[1].cloneNode(true);
+tg[0].textContent='Empresas';tg[1].textContent='Qué comprar';t3.textContent='Mercado';t4.textContent='Agenda';
 const b=k=>T.querySelector('button[data-t="'+k+'"]'),M=document.getElementById('tabmore');
-const seq=[tg[0],b('nota'),b('nov'),b('ag'),tg[1],b('fv'),b('scr'),b('sob'),b('sens'),t3,b('comp'),b('rend'),b('pt'),b('vx'),M,b('ciclo'),b('bz')].filter(Boolean);
+const seq=[tg[0],b('nota'),tg[1],b('fv'),b('scr'),b('sens'),b('rend'),t3,b('comp'),b('pt'),b('vx'),t4,b('nov'),b('ag'),M,b('ciclo'),b('sob'),b('bz')].filter(Boolean);['rend','bz'].forEach(k=>{const x=b(k);if(x)x.classList.add('thid','tgone')});
 const anchor=T.querySelector('button[data-a="sov"]');seq.forEach(x=>T.insertBefore(x,anchor));
-const fx=()=>{t3.style.display=tg[0].style.display};new MutationObserver(fx).observe(tg[0],{attributes:true,attributeFilter:['style']});fx()}
+const fx=()=>{t3.style.display=t4.style.display=tg[0].style.display};new MutationObserver(fx).observe(tg[0],{attributes:true,attributeFilter:['style']});fx()}
 function hsub(){const T=document.getElementById('tabs'),H=document.getElementById('t-hoy');if(!T||!H||T.dataset.hs)return;T.dataset.hs=1;
 const b0=T.querySelector('button[data-a="hoy"][data-t="hoy"]');if(!b0)return;
 const L=[['r','El día'],['b','Balances'],['a','Esta semana']];b0.textContent=L[0][1];b0.dataset.hs='r';let last=b0;
@@ -3072,7 +3071,7 @@ const ul=pane.querySelector(':scope>ul.nvl');if(ul){const L=[...ul.children],R=L
 function furg(){const N=document.getElementById('t-nota');if(!N)return;
 {const bl=[...N.querySelectorAll(':scope>.blk')];bl.forEach((b,i)=>{const c=i?'fxb2':'fxb1';if(!b.classList.contains(c))b.classList.add(c)});let k=bl[1];while(k){if(k.matches('p.lead,.lmore,.blk')&&!k.classList.contains('fxb2'))k.classList.add('fxb2');k=k.nextElementSibling}}
 if(!N.dataset.mrc){N.dataset.mrc=1;N.addEventListener('click',e=>{if(window.innerWidth<1100&&e.target.closest&&e.target.closest('.fx-r'))setTimeout(()=>{const d=document.getElementById('fxd');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})},120)})}
-const vw=N.querySelector('.fx-vw');if(vw&&!vw.querySelector('[data-v="sv"]')){const m={list:'Fichas',table:'Ranking',vto:'Vencimientos'};vw.querySelectorAll('button').forEach(b=>{if(m[b.dataset.v])b.textContent=m[b.dataset.v];b.addEventListener('click',()=>{document.body.classList.remove('fxsv');vw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})});const x=document.createElement('button');x.dataset.v='sv';x.textContent='Score vs. spread';x.onclick=()=>{document.body.classList.add('fxsv');vw.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));setTimeout(()=>window.dispatchEvent(new Event('resize')),30)};vw.appendChild(x);if(document.body.classList.contains('fxsv'))vw.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x))}
+const vw=N.querySelector('.fx-vw');if(vw&&!vw.dataset.mr){vw.dataset.mr=1;document.body.classList.remove('fxsv');const m={list:'Fichas',table:'Ranking',vto:'Vencimientos'};vw.querySelectorAll('button').forEach(b=>{if(m[b.dataset.v])b.textContent=m[b.dataset.v]})}
 const ch=N.querySelector('.fx-chips');if(ch&&!ch.dataset.mr){ch.dataset.mr=1;const sel=document.createElement('select');sel.className='fxsel';const bs=[...ch.querySelectorAll('button')];sel.innerHTML=bs.map(b=>`<option value="${b.dataset.s}">${b.dataset.s==='Todos'?'Todos los sectores':b.dataset.s}</option>`).join('');const cur=bs.find(b=>b.classList.contains('on'));if(cur)sel.value=cur.dataset.s;sel.onchange=()=>{const b=bs.find(x=>x.dataset.s===sel.value);if(b)b.click()};ch.after(sel)}
 const D=document.getElementById('fxd');if(D){const T=D.querySelector('.fx-tabs');if(T&&!T.dataset.mr){T.dataset.mr=1;const B=k=>T.querySelector(`button[data-k="${k}"]`),P=k=>D.querySelector(`.fx-p[data-k="${k}"]`);
 const pr=[['fin','ana','Balance','Análisis del balance'],[B('vto')?'vto':'ons',B('vto')?'ons':null,'Deuda','ONs del emisor']];
@@ -3085,7 +3084,7 @@ function fxst(e){if(typeof FICHAS==='undefined'||!FICHAS[e]||!FICHAS[e].parts)re
 function fxstale(){const N=document.getElementById('t-nota');if(!N)return;N.querySelectorAll('.fx-r[data-e]').forEach(r=>{const s=fxst(r.dataset.e),b=r.querySelector('.fx-n b');if(!b)return;const x=b.querySelector('.fxold');if(s&&!x){const i=document.createElement('em');i.className='fxold';i.textContent='balance '+s;i.title='Todavía no cargamos el balance a septiembre de 2026';b.appendChild(i)}});
 const D=document.getElementById('fxd'),h=D&&D.querySelector('.fx-h h3');if(h&&!h.querySelector('.fxold')){const s=fxst((h.childNodes[0]&&h.childNodes[0].nodeType===3?h.childNodes[0].textContent:h.textContent).trim());if(s){const i=document.createElement('em');i.className='fxold';i.textContent='Balance desactualizado ('+s+'): falta cargar el de septiembre';h.appendChild(i)}}}
 function fxwatch(){const N=document.getElementById('t-nota');if(!N)return;let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;furg()})}).observe(N,{childList:true,subtree:true});furg()}
-const NM={nota:'Fichas de empresas',nov:'Novedades CNV',ag:'Calendario',fv:'Baratas y caras',scr:'Buscador de ONs',sob:'ONs vs. soberanos',sens:'Si se mueven las tasas',comp:'Spreads vs. el mundo',rend:'Cuánto rindieron',pt:'Puntas en vivo',sv0:'Curva de bonos',sv1:'Globales vs. Bonares',sv2:'Si baja el riesgo país',sv3:'Riesgo de default',sv4:'Tasa post-elecciones',sv6:'Vencimientos y reservas',sv7:'Cuánto rindieron',pv0:'Fichas de provincias',pf:'Armar una cartera',cli:'Revisar una cartera',rot:'Qué rotar',bt:'Cómo le fue a la señal'};
+const NM={nota:'Fichas de empresas',nov:'Novedades CNV',ag:'Calendario',fv:'Baratas y caras',scr:'Buscador de ONs',sob:'ONs vs. soberanos',sens:'Tasas y retornos',comp:'Spreads vs. el mundo',rend:'Cuánto rindieron',pt:'Puntas en vivo',sv0:'Curva de bonos',sv1:'Globales vs. Bonares',sv2:'Si baja el riesgo país',sv3:'Riesgo de default',sv4:'Tasa post-elecciones',sv6:'Vencimientos y reservas',sv7:'Cuánto rindieron',pv0:'Fichas de provincias',pf:'Armar una cartera',cli:'Revisar una cartera',rot:'Qué rotar',bt:'Cómo le fue a la señal'};
 const LNK={'Valor relativo →':'Baratas y caras →','Agenda →':'Calendario →'};
 function ren(){const T=document.getElementById('tabs');if(T)T.querySelectorAll('button[data-t]').forEach(b=>{const n=NM[b.dataset.t];if(n&&b.textContent!==n)b.textContent=n});
 Object.keys(NM).forEach(k=>{const h=document.querySelector('#t-'+k+' .tdesc b');if(h&&h.textContent!==NM[k])h.textContent=NM[k]});
@@ -3096,7 +3095,9 @@ if(document.getElementById('pview'))return;
 const w=document.createElement('div');w.id='pview';w.innerHTML='<span>Vista</span><button data-v="simple">Simple</button><button data-v="full">Completa</button>';document.body.appendChild(w);
 const set=v=>{document.body.classList.toggle('simple',v==='simple');w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));LS.set('mrview',v)};
 w.querySelectorAll('button').forEach(b=>b.onclick=()=>set(b.dataset.v));set(LS.get('mrview')||'simple')}
-const ini=()=>{grp();hsub();side();view();fxwatch();renw()};
+function trsw(){[['sens','Si se mueven las tasas'],['rend','Cuánto rindieron']].forEach(([k])=>{const S=document.getElementById('t-'+k);if(!S||S.querySelector('.trsw'))return;const w=document.createElement('div');w.className='trsw';w.innerHTML=[['sens','Si se mueven las tasas'],['rend','Cuánto rindieron']].map(([t,n])=>`<button data-g="${t}" class="${t===k?'on':''}">${n}</button>`).join('');w.querySelectorAll('button').forEach(x=>x.onclick=()=>{if(x.dataset.g!==TAB){AREAT.corp=x.dataset.g;go(x.dataset.g);window.scrollTo(0,0)}});const h=S.querySelector('.tdesc');(h||S.firstElementChild).after(w)});
+const hl=()=>{const b=document.querySelector('#tabs button[data-t="sens"]');if(b&&typeof TAB!=='undefined'&&TAB==='rend')b.classList.add('on')};document.addEventListener('click',()=>setTimeout(hl,0));hl()}
+const ini=()=>{grp();hsub();side();view();fxwatch();renw();trsw()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
 (function(){function tb(){const st=document.querySelector('.status');if(!st||document.getElementById('htmp'))return;const b=document.createElement('button');b.id='htmp';b.innerHTML='<b>Informe</b> Temporada de balances 3T26';b.onclick=()=>{const a=document.querySelector('#areas button[data-a=hoy]');if(a)a.click();setTimeout(()=>{try{NWS.sel='temporada-3t26';if(window.go)window.go('nws');nws()}catch(e){}window.scrollTo({top:0})},80)};st.insertBefore(b,st.firstChild)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tb);else tb();setTimeout(tb,1500)})();
