@@ -618,21 +618,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="lead">Índice propio de ONs Ley NY contra el soberano y contra comparables internacionales. Spread = TIR en dólar cable − Treasury interpolado a la duration de cada ON (G-spread), ponderado por monto en circulación con tope de 20% por emisor; ONs con más de un año de vida. Spreads diarios resumidos por semana (mediana), desde junio de 2025 (antes no hay canje MEP/cable confiable ni suficientes ONs). Riesgo país y comparables internacionales también a 3 años, al final de la pestaña.</p>
 <div class="tw"><table class="ct"><thead><tr><th>Índice</th><th>Última semana</th><th>vs 3 meses</th><th>vs 12 meses</th><th>Índice ONs −</th></tr></thead><tbody id="ctb"></tbody></table></div>
 <h2>Spreads en pb</h2>
-<div class="cmtg" id="tgm"></div>
+<div class="cmrow"><div class="cmtg" id="tgm"></div><div class="cmrg" id="rgm"><button data-r="1" class="on">Desde jun-25</button><button data-r="3">3 años</button></div></div>
 <div class="chart"><svg id="cso"></svg></div>
-<h3 class="sub3">Diferencial: índice ONs − riesgo país</h3>
-
+<p class="lead" id="nrg" style="margin:6px 2px 0;font-size:12.5px"></p>
+<h3 class="sub3">Diferenciales del índice de ONs</h3>
+<div class="cmtg" id="tgd"></div>
 <div class="chart"><svg id="dso"></svg></div>
-<p class="lead" id="nso" style="margin:8px 2px 0;font-size:13px"></p>
-<h3 class="sub3">Diferencial: índice ONs − ICE BofA Latam Corporate</h3>
-
-<div class="chart"><svg id="din"></svg></div>
-<p class="lead" style="margin:8px 2px 0;font-size:13px">Por debajo de 100 pb, Argentina está cara contra la región: no buscar ONs largas nuevas. No es señal de venta: las largas en cartera se evalúan según la ON y el cliente. Como el Latam Corporate incluye grado de inversión, un diferencial de 80–100 pb es la brecha esperable por calificación.</p>
 <h2>Riesgo país y comparables a 3 años</h2>
 <div class="tw"><table class="ct"><thead><tr><th>Índice</th><th>Actual</th><th>Promedio 3 años</th><th>Mínimo</th><th>Máximo</th><th>Percentil 3 años</th><th>Percentil 12 meses</th></tr></thead><tbody id="t3y"></tbody></table></div>
 <p class="lead" id="n3y" style="margin:8px 2px 0;font-size:13px"></p>
-<div class="cmtg" id="tg3"></div>
-<div class="chart"><svg id="c3y"></svg></div>
 <p class="lead" style="margin:8px 2px 0;font-size:13px">Percentil: porcentaje de las semanas de los últimos 3 años (o 12 meses) en que el índice estuvo igual o más bajo que hoy. Percentil alto = spread alto contra su propia historia. El índice de ONs arranca en junio de 2025: antes no hay canje MEP/cable confiable ni suficientes ONs en circulación.</p>
 </section>
 <section id="t-nota" hidden>
@@ -1184,21 +1178,19 @@ const cr=el('g',{opacity:0},s);const vl=el('line',{y1:mt,y2:mt+ph,stroke:'#6f7ba
 const mv=e=>{const r=s.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;const i=Math.max(0,Math.min(n-1,Math.round((x-ml)/pw*(n-1))));const px=X(i);cr.setAttribute('opacity',1);vl.setAttribute('x1',px);vl.setAttribute('x2',px);series.forEach((se,j)=>{dots[j].setAttribute('cx',px);dots[j].setAttribute('cy',Y(se.v[i]));tx[j].textContent=`${se.n}: ${opt.ft?opt.ft(se.v[i]):Math.round(se.v[i])+' pb'}`});t0.textContent=d2a(D[i]);
 const tw=Math.max(...tx.map(t=>t.getComputedTextLength()),t0.getComputedTextLength())+18,th=20+series.length*17;let bx=px+12;if(bx+tw>ml+pw)bx=px-12-tw;const by=mt+4;bg.setAttribute('x',bx);bg.setAttribute('y',by);bg.setAttribute('width',tw);bg.setAttribute('height',th);t0.setAttribute('x',bx+9);t0.setAttribute('y',by+15);tx.forEach((t,j)=>{t.setAttribute('x',bx+9);t.setAttribute('y',by+32+j*17)})};
 s.addEventListener('pointermove',mv);s.addEventListener('pointerdown',mv);s.addEventListener('pointerleave',()=>cr.setAttribute('opacity',0))}
-const CMA={all:1,rp:1,lat:1},CM3={rp:1,lat:1,hy:1};
+let CMR='1';const CMA={all:1,rp:1,lat:1},CMD={rp:1,lat:1};
 function cmtg(id,ks,st,draw){const el=document.getElementById(id);el.innerHTML=ks.map(k=>`<button data-k="${k}" class="${st[k]?'on':''}" style="--c:${SR[k].c}"><i></i>${SR[k].n}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(st[k]&&Object.values(st).filter(Boolean).length<2)return;st[k]=st[k]?0:1;b.classList.toggle('on',!!st[k]);draw()});draw()}
 function comp(){const N0=COMP.d.length,j0=Math.max(0,COMP.all.findIndex(v=>v!=null)),CC={};Object.keys(COMP).forEach(k=>CC[k]=COMP[k].slice(j0));const n=CC.d.length,i3=Math.max(0,n-14),a=CC.all,i12=Math.max(0,CC.d.findIndex(d=>d>=String(+CC.d[n-1].slice(0,4)-1)+CC.d[n-1].slice(4)));comp3();
 const sg=v=>(v>0?'+':'')+Math.round(v);const cl=v=>v>0?'dn':v<0?'up':'';
 document.getElementById('ctb').innerHTML=['all','rp','emhy','hy','bb','lat'].map(k=>{const v=CC[k];return`<tr><td><i style="background:${SR[k].c}"></i>${SR[k].n}</td><td class="n"><b>${v[n-1]} pb</b></td><td class="n ${cl(v[n-1]-v[i3])}">${sg(v[n-1]-v[i3])} pb</td><td class="n ${cl(v[n-1]-v[i12])}">${sg(v[n-1]-v[i12])} pb</td><td class="n">${k==='all'?'—':sg(a[n-1]-v[n-1])+' pb'}</td></tr>`}).join('');
-const mk=ks=>ks.map(k=>({...SR[k],v:CC[k]}));const lg=(id,ks)=>document.getElementById(id).innerHTML=ks.map(k=>`<span><i style="background:${SR[k].c}"></i>${SR[k].n}</span>`).join('');
-cmtg('tgm',['all','rp','emhy','hy','bb','lat'],CMA,()=>lchart('cso',mk(['all','rp','emhy','hy','bb','lat'].filter(k=>CMA[k])),{d:CC.d}));
-const gr=a.map((v,i)=>v-CC.rp[i]),gp=gr.filter((v,i)=>CC.d[i]>='2025-11-01').slice().sort((x,y)=>x-y),pLo=Math.round(gp[Math.floor(gp.length*.2)]);
-lchart('dso',[{n:'Índice ONs − riesgo país',c:'#a78bfa',v:gr}],{zero:true,area:false,h:240,lo:-400,hi:0,lines:[{y:pLo,c:'#a78bfa',t:`considerar sumar soberanos (< ${pLo} pb)`}],d:CC.d});
-document.getElementById('nso').textContent=`Por debajo de la línea (${pLo} pb, percentil 20 del diferencial desde noviembre), las ONs quedaron caras contra el soberano: considerar sumar bonos soberanos. Dentro del rango habitual, el soberano no se tiene en cuenta por este criterio. Escala recortada en −400 pb (el mínimo de la serie fue ${Math.round(Math.min(...gr))} pb, en ${(d=>MES[+d.slice(5,7)-1]+' '+d.slice(0,4))(CC.d[gr.indexOf(Math.min(...gr))])}).`;
-
-const dl=a.map((v,i)=>v-CC.lat[i]);
-lchart('din',[{n:'Índice ONs − Latam Corporate',c:'#2dd4bf',v:dl}],{zero:true,area:true,h:220,lines:[{y:100,c:'#ef4444',t:'no buscar ONs largas (< 100 pb)'}],d:CC.d});}
+const K=['all','rp','emhy','hy','bb','lat'];
+const drawM=()=>{const r3=CMR==='3',src=r3?COMP:CC;const ks=K.filter(k=>CMA[k]&&!(r3&&k==='all'));document.querySelectorAll('#tgm button').forEach(b=>b.classList.toggle('dis',r3&&b.dataset.k==='all'));document.getElementById('nrg').textContent=r3&&CMA.all?'El índice de ONs arranca en junio de 2025: en la vista de 3 años no se muestra.':'';lchart('cso',(ks.length?ks:['rp']).map(k=>({...SR[k],v:src[k]})),{d:src.d})};
+cmtg('tgm',K,CMA,drawM);
+document.querySelectorAll('#rgm button').forEach(b=>b.onclick=()=>{CMR=b.dataset.r;document.querySelectorAll('#rgm button').forEach(x=>x.classList.toggle('on',x===b));drawM()});
+const DF={rp:{n:'Índice ONs − riesgo país',c:'#a78bfa',v:a.map((v,i)=>v-CC.rp[i])},lat:{n:'Índice ONs − Latam Corporate',c:'#2dd4bf',v:a.map((v,i)=>v-CC.lat[i])}};
+const drawD=()=>{const ss=Object.keys(DF).filter(k=>CMD[k]).map(k=>DF[k]);const mn=Math.min(...ss.flatMap(x=>x.v));lchart('dso',ss,{zero:true,h:260,lo:mn<-500?-500:null,d:CC.d})};
+const el=document.getElementById('tgd');el.innerHTML=Object.keys(DF).map(k=>`<button data-k="${k}" class="${CMD[k]?'on':''}" style="--c:${DF[k].c}"><i></i>${DF[k].n}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(CMD[k]&&Object.values(CMD).filter(Boolean).length<2)return;CMD[k]=CMD[k]?0:1;b.classList.toggle('on',!!CMD[k]);drawD()});drawD()}
 function comp3(){const K=['rp','emhy','hy','bb','lat'],n=COMP.d.length,f=v=>Math.round(v),pc=(arr,v)=>Math.round(arr.filter(x=>x<=v).length/arr.length*100);
-cmtg('tg3',K,CM3,()=>lchart('c3y',K.filter(k=>CM3[k]).map(k=>({...SR[k],v:COMP[k]})),{}));
 const yr=COMP.d.findIndex(d=>d>=String(+COMP.d[n-1].slice(0,4)-1)+COMP.d[n-1].slice(4));
 document.getElementById('t3y').innerHTML=K.map(k=>{const v=COMP[k],c=v[n-1],mn=Math.min(...v),mx=Math.max(...v),av=v.reduce((a,b)=>a+b)/v.length,p=pc(v,c),p1=pc(v.slice(yr),c);return`<tr><td><i style="background:${SR[k].c}"></i>${SR[k].n}</td><td class="n"><b>${c} pb</b></td><td class="n">${f(av)} pb</td><td class="n">${mn} pb</td><td class="n">${mx} pb</td><td class="n"><b>${p}</b></td><td class="n">${p1}</td></tr>`}).join('');
 const r=COMP.rp,c=r[n-1],p=pc(r,c),lat=COMP.lat,pl=pc(lat,lat[n-1]);
@@ -3024,6 +3016,7 @@ body.pside #pview{left:calc(50% + 126px)}
 .trsw{display:inline-flex;gap:4px;padding:4px;margin:6px 0 16px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.03)}.trsw button{background:none;border:0;color:var(--mute,#8d99bc);font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:7px;cursor:pointer}.trsw button.on{background:#e0b44c;color:#0b1430}
 #tabs button.tgone{display:none!important}
 .cmtg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.cmtg button{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:var(--mute,#8d99bc);font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer}.cmtg button i{width:10px;height:3px;border-radius:2px;background:var(--c);opacity:.35}.cmtg button.on{color:var(--txt,#e6ebf5);border-color:var(--c)}.cmtg button.on i{opacity:1}
+.cmrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.cmrg{display:inline-flex;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.1);border-radius:8px}.cmrg button{background:none;border:0;color:var(--mute,#8d99bc);font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;cursor:pointer}.cmrg button.on{background:#e0b44c;color:#0b1430}.cmtg button.dis{opacity:.35;pointer-events:none}
 /*PPICSSEND*/</style><script>/*PPIJS*/(function(){
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function side(){
