@@ -2845,6 +2845,7 @@ function ixser(){const X=window.IXD||{d:[],v:[],rpw:[]},td=iso(new Date());let o
 const lo=on.length?on[on.length-1]:null,lr=rp.length?rp[rp.length-1]:null;
 if(VIVO&&typeof IXL==='number'&&isFinite(IXL)&&lo&&td>lo[0])on.push([td,Math.round(lo[1]+IXL-COMP.all[COMP.all.length-1]),1]);
 if(RPV&&lr){const f=(RPV.f||td).slice(0,10);if(f>lr[0])rp.push([f,RPV.v,1]);else if(f===lr[0])rp[rp.length-1]=[f,RPV.v,1]}
+const lst=a=>a.length?a[a.length-1]:null,a1=lst(on),b1=lst(rp);if(a1&&b1&&a1[0]!==b1[0]&&(a1[2]||b1[2])){const e=a1[0]>b1[0]?a1[0]:b1[0];[on,rp].forEach(a=>{const q=lst(a);if(q[0]<e)a.push([e,q[1],1])})}
 return{on,rp}}
 const RGS={'1a':365,'6m':182,'3m':91,'1m':31,'1s':8};
 function ixdraw(){const s=document.getElementById('hyix');if(!s)return;const{on,rp}=ixser(),end=[on,rp].map(a=>a.length?a[a.length-1][0]:'').sort().pop(),ed=new Date(end+'T12:00'),st=iso(new Date(ed.getTime()-RGS[RG]*DAY));
