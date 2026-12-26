@@ -3285,7 +3285,7 @@ body.simple #fxd .fx-ks>div>small.f30k{display:block!important}
 .rv-n b{color:#e0b444!important}
 .rv-t{font-style:normal;color:#e0b444;font-weight:600}
 /*PPICSSEND*/</style><script>/*PPIJS*/window.REV={'CGC':{f:'25/12/2026',m:'La producción está en el piso de FIX y el fair value todavía no lo refleja. Esperamos el balance del 4T26 (marzo) o más datos de producción para volver a medirla.'}};
-window.fvrevnote=function(){const ks=Object.keys(window.REV||{});const o=document.querySelector('#t-fv .owuw');if(!o)return;let m=document.getElementById('fvrv');if(!m){m=document.createElement('div');m.id='fvrv';o.after(m)}m.hidden=!ks.length;m.innerHTML=ks.map(k=>`<b>En revisión: ${k}</b> (desde ${REV[k].f}). ${REV[k].m} Mientras tanto no aparece como barata ni cara.`).join('<br>')};
+window.fvrevnote=function(){const ks=Object.keys(window.REV||{});const o=document.getElementById('fvd');if(!o)return;let m=document.getElementById('fvrv');if(!m){m=document.createElement('div');m.id='fvrv'}if(o.previousElementSibling!==m)o.before(m);m.hidden=!ks.length;m.innerHTML=ks.map(k=>`<b>En revisión: ${k}</b> (desde ${REV[k].f}). ${REV[k].m} Mientras tanto no aparece como barata ni cara.`).join('<br>')};
 window.fxrev=function(){const D=document.getElementById('fxd');if(!D||typeof FX2==='undefined')return;const R=(window.REV||{})[FX2.sel],h=D.querySelector('.fx-ht h3');if(!R||!h||h.querySelector('.rv-b'))return;const b=document.createElement('span');b.className='rv-b';b.textContent='En revisión';b.title=`Desde ${R.f}. ${R.m}`;h.appendChild(b);const n=document.createElement('div');n.className='rv-n';n.innerHTML=`<b>En revisión desde ${R.f}.</b> ${R.m} Mientras tanto no aparece como barata ni cara.`;h.parentElement.appendChild(n)};
 
 (function(){
@@ -3304,7 +3304,7 @@ function grp(){const T=document.getElementById('tabs');if(!T||T.dataset.grp)retu
 const tg=[...T.querySelectorAll('.tg[data-a="corp"]')];if(tg.length<2)return;const t3=tg[1].cloneNode(true),t4=tg[1].cloneNode(true);
 tg[0].textContent='Empresas';tg[1].textContent='Qué comprar';t3.textContent='Mercado';t4.textContent='Agenda';
 const b=k=>T.querySelector('button[data-t="'+k+'"]'),M=document.getElementById('tabmore');
-const seq=[tg[0],b('nota'),tg[1],b('fv'),b('scr'),b('sens'),b('rend'),t3,b('comp'),b('pt'),b('vx'),t4,b('nov'),b('ag'),M,b('ciclo'),b('sob'),b('bz')].filter(Boolean);['rend','bz'].forEach(k=>{const x=b(k);if(x)x.classList.add('thid','tgone')});
+const seq=[tg[1],b('fv'),b('scr'),b('sens'),b('rend'),tg[0],b('nota'),t3,b('comp'),b('pt'),b('vx'),t4,b('nov'),b('ag'),M,b('ciclo'),b('sob'),b('bz')].filter(Boolean);['rend','bz'].forEach(k=>{const x=b(k);if(x)x.classList.add('thid','tgone')});
 const anchor=T.querySelector('button[data-a="sov"]');seq.forEach(x=>T.insertBefore(x,anchor));
 const fx=()=>{t3.style.display=t4.style.display=tg[0].style.display};new MutationObserver(fx).observe(tg[0],{attributes:true,attributeFilter:['style']});fx()}
 function hsub(){const T=document.getElementById('tabs'),H=document.getElementById('t-hoy');if(!T||!H||T.dataset.hs)return;T.dataset.hs=1;
