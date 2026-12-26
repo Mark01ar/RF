@@ -3284,6 +3284,15 @@ body.simple #fxd .fx-ks>div>small.f30k{display:block!important}
 .rv-n{margin-top:8px!important;font-size:12px!important;line-height:1.45!important;color:#e0b444!important;text-align:justify!important}
 .rv-n b{color:#e0b444!important}
 .rv-t{font-style:normal;color:#e0b444;font-weight:600}
+
+.ig-h{color:#8a96b4;font-size:13px;margin:2px 0 10px;text-align:center}
+.ig-h b{color:#e8b84a}
+.ig-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.ig-c{display:flex;align-items:center;gap:12px;margin:0!important;min-height:96px}
+.ig-c .nw-tx{flex:1;min-width:0}
+.ig-c .nw-tt{font-size:14.5px;line-height:1.3}
+.ig-c .nw-lgw{flex:0 0 64px}
+@media(max-width:820px){.ig-g{grid-template-columns:1fr}}
 /*PPICSSEND*/</style><script>/*PPIJS*/window.REV={};
 window.fvrevnote=function(){const ks=Object.keys(window.REV||{});const o=document.getElementById('fvd');if(!o)return;let m=document.getElementById('fvrv');if(!m){m=document.createElement('div');m.id='fvrv'}if(o.previousElementSibling!==m)o.before(m);m.hidden=!ks.length;m.innerHTML=ks.map(k=>`<b>En revisión: ${k}</b> (desde ${REV[k].f}). ${REV[k].m} Mientras tanto no aparece como barata ni cara.`).join('<br>')};
 window.fxrev=function(){const D=document.getElementById('fxd');if(!D||typeof FX2==='undefined')return;const R=(window.REV||{})[FX2.sel],h=D.querySelector('.fx-ht h3');if(!R||!h||h.querySelector('.rv-b'))return;const b=document.createElement('span');b.className='rv-b';b.textContent='En revisión';b.title=`Desde ${R.f}. ${R.m}`;h.appendChild(b);const n=document.createElement('div');n.className='rv-n';n.innerHTML=`<b>En revisión desde ${R.f}.</b> ${R.m} Mientras tanto no aparece como barata ni cara.`;h.parentElement.appendChild(n)};
@@ -3309,11 +3318,11 @@ const anchor=T.querySelector('button[data-a="sov"]');seq.forEach(x=>T.insertBefo
 const fx=()=>{t3.style.display=t4.style.display=tg[0].style.display};new MutationObserver(fx).observe(tg[0],{attributes:true,attributeFilter:['style']});fx()}
 function hsub(){const T=document.getElementById('tabs'),H=document.getElementById('t-hoy');if(!T||!H||T.dataset.hs)return;T.dataset.hs=1;
 const b0=T.querySelector('button[data-a="hoy"][data-t="hoy"]');if(!b0)return;
-const L=[['r','El día'],['b','Balances'],['a','Esta semana']];b0.textContent=L[0][1];b0.dataset.hs='r';let last=b0;
+const L=[['r','El día'],['b','Balances'],['a','Esta semana'],['i','Informes']];b0.textContent=L[0][1];b0.dataset.hs='r';let last=b0;
 L.slice(1).forEach(([k,n])=>{const x=b0.cloneNode(true);x.textContent=n;x.dataset.hs=k;x.classList.remove('on');last.after(x);last=x});
-let cur=LS.get('mrhs')||'r';
-const fix=()=>{const on=typeof TAB!=='undefined'&&TAB==='hoy';document.body.dataset.hs=cur;T.querySelectorAll('button[data-a="hoy"]').forEach(x=>x.classList.toggle('on',on&&x.dataset.hs===cur))};
-T.querySelectorAll('button[data-a="hoy"]').forEach(x=>{if(x!==b0)x.addEventListener('click',()=>{if(typeof window.go==='function')window.go('hoy')});x.addEventListener('click',()=>{cur=x.dataset.hs;LS.set('mrhs',cur);setTimeout(fix,0);window.scrollTo(0,0)})});
+let cur=LS.get('mrhs')||'r';if(cur==='i')cur='r';
+const fix=()=>{const tb=typeof TAB!=='undefined'?TAB:'';if(tb==='hoy'&&cur==='i'){cur='r';LS.set('mrhs',cur)}const on=tb==='hoy'||tb==='nws';document.body.dataset.hs=cur;T.querySelectorAll('button[data-a="hoy"]').forEach(x=>x.classList.toggle('on',on&&x.dataset.hs===(tb==='nws'?'i':cur)))};
+T.querySelectorAll('button[data-a="hoy"]').forEach(x=>{if(x!==b0)x.addEventListener('click',()=>{if(typeof window.go!=='function')return;if(x.dataset.hs==='i'){try{NWS.sel=null}catch(e){}window.go('nws');try{nws()}catch(e){}}else window.go('hoy')});x.addEventListener('click',()=>{cur=x.dataset.hs;LS.set('mrhs',cur);setTimeout(fix,0);window.scrollTo(0,0)})});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tabs,#areas'))setTimeout(fix,0)});fix();setTimeout(fix,300)}
 function fxpol(){const D=document.getElementById('fxd');if(!D)return;
 const n2=v=>v==null||!isFinite(v)?null:v,fmt=v=>v.toFixed(1).replace('.',',');
@@ -3530,5 +3539,12 @@ const b=document.createElement('button');b.dataset.a='corp';b.dataset.t='pj';b.t
 b.addEventListener('click',ev=>{ev.stopImmediatePropagation();AREAT.corp='pj';go('pj');const cf=document.getElementById('corpf');if(cf)cf.style.display='none';const ft=document.getElementById('ftr');if(ft)ft.hidden=true;if(!sec.dataset.r){sec.dataset.r=1;render()}},true);
 if(typeof NM!=='undefined')NM.pj='Proyecciones';
 const place=()=>{const n=T.querySelector('button[data-t="nota"]'),d=T.querySelector('button[data-t="dm"]');if(!n)return;if(d&&n.nextElementSibling!==d)n.after(d);const a=d||n;if(a.nextElementSibling!==b)a.after(b)};place();setTimeout(place,0);setTimeout(place,600);window.addEventListener('load',()=>setTimeout(place,0))})();
+
+(function(){function wrap(){if(typeof window.nws!=='function'||window.nws.g)return;const o=window.nws;const f=function(){const R=document.getElementById('nwr');if(!R||typeof NEWS==='undefined')return o();if(NWS.sel)return o();
+const L=NEWS.slice().sort((a,b)=>b.f.localeCompare(a.f)),I=L.filter(n=>n.tipo!=='art'),A=L.filter(n=>n.tipo==='art');
+const card=n=>`<div class="nw-c ig-c" data-n="${n.id}">${n.e?`<div class="nw-lgw">${nwlgb(n.e,'fx-lg')}</div>`:''}<div class="nw-tx"><div class="nw-meta"><span class="nw-cat${n.tipo==='art'?' art':''}">${n.tipo==='art'?'Artículo':n.cat}</span><span>${nwd(n.f)}</span></div><div class="nw-tt">${n.tit}</div></div>${nwsb(n,'sm')}</div>`;
+R.innerHTML=`<div class="ig"><div class="ig-h"><b>${L.length}</b> publicaciones · ${I.length} informes y ${A.length} artículos, de la más nueva a la más vieja</div>${A.length?`<div class="nw-sec">Artículos</div><div class="ig-g">${A.map(card).join('')}</div>`:''}<div class="nw-sec">Informes de emisores</div><div class="ig-g">${I.map(card).join('')}</div></div>`;
+R.querySelectorAll('[data-n]').forEach(c=>c.onclick=()=>{NWS.sel=c.dataset.n;window.nws();window.scrollTo({top:0})})};f.g=1;window.nws=f}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wrap);else wrap();setTimeout(wrap,800)})();
 /*PPIJSEND*/</script></body>
 </html>
