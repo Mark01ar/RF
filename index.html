@@ -2023,7 +2023,7 @@ document.querySelectorAll('#areas button').forEach(b=>b.onclick=()=>{gotop();ARE
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{gotop();AREAT[AREA]=b.dataset.t;go(b.dataset.t)});
 window.addEventListener('resize',()=>{if(TAB!=='ciclo'&&TAB!=='hoy')repaint()});
 document.getElementById('hoydl').onclick=async()=>{const m=document.getElementById('hoymsg');m.textContent='Generando imagen…';try{if(!window.html2canvas)await new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)});const c=await html2canvas(document.getElementById('hoyc'),{scale:2,backgroundColor:'#ffffff'});const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='ONs_hoy_'+d2a(FECHA).replace(/\//g,'-')+'.png';a.click();m.textContent=''}catch(e){m.textContent='No se pudo generar la imagen (necesita conexión a internet la primera vez).'}};
-hlast();histext();recalc();fvlive();status();go('nws');vivo();
+recalc();fvlive();{TC0={};const cj0=CJH.v[CJH.v.length-1];ON.forEach(o=>TC0[o.tk]=tcab(o,cj0))}hlast();histext();recalc();fvlive();status();go('nws');vivo();
 </script>
 <style>.onl{font-size:10.5px;color:var(--mute);font-weight:400;white-space:nowrap;margin-top:1px;line-height:1.2}</style>
 <script>
