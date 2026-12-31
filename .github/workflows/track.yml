@@ -1,0 +1,32 @@
+name: Foto semanal
+on:
+  schedule:
+    - cron: '37 21 * * 5'
+    - cron: '7 23 * * 5'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/track.yml', 'track/foto.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: track
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python track/foto.py
+      - run: |
+          git add track/fotos
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Foto semanal"
+          git pull --rebase origin main
+          git push origin HEAD:main

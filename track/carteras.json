@@ -1,0 +1,9 @@
+{
+  "inicio": "2026-12-31",
+  "comision_por_operacion": 0.005,
+  "carteras": [
+    {"nombre": "Cuenta chica", "peso": "partes iguales", "ons": ["YM34D", "PN35D", "OLC7D", "NPCDD", "OTS7D"]},
+    {"nombre": "Cuenta más grande", "peso": "partes iguales", "ons": ["VSCXD", "YM44D", "AERDD", "OLC7D", "TSC4D", "NPCDD"]}
+  ],
+  "cambios": []
+}
