@@ -11,7 +11,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 FOTOS = os.path.join(BASE, 'fotos')
 URL = os.environ.get('FOTO_URL', 'https://mark01ar.github.io/RF/')
 COMMIT = os.environ.get('GITHUB_SHA', '')[:7]
-VERSION = 1
+VERSION = 2
 MIN_VIVO = 0.85
 JS = r'''() => {
   const r = (x, d) => x == null || !isFinite(x) ? null : +(+x).toFixed(d);
