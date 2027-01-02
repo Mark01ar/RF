@@ -52,3 +52,4 @@ Si cambia una fórmula del score, de la señal o del valor justo, se suma uno a 
 ## Registro
 - 31/12/2026 · versión 1 · inicio.
 - 01/01/2027 · versión 2 · cambia la escala del cualitativo en los 56 emisores: nueva = 6 + (anterior − 6) × 1,5. El orden de los cualitativos no cambia. El mismo día se revisaron a fondo Vista, YPF y PAE. Las fotos de la versión 1 quedan como están; al comparar scores entre versiones hay que tener en cuenta el cambio de escala.
+- 02/01/2027 · PN36D sale de la lectura (liq/fvout): es más larga que todas las ONs de ley argentina con las que se arma el cálculo y no tiene comparables. Las fórmulas y las demás señales no cambian.
